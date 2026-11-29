@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
 import type { Doc, Prefs } from "@/lib/model";
-import { cellColors, fmtCell, headerLabel, ruleCounts, verticalHeader } from "@/lib/model";
+import { cellColors, clampMargin, fmtCell, headerLabel, ruleCounts, verticalHeader } from "@/lib/model";
 
 export const PAPER_MM: Record<Prefs["paper"], [number, number]> = {
   A4: [210, 297],
@@ -60,7 +60,7 @@ export default function PrintPage({
       table.style.removeProperty("--xpad");
       const w = fit.offsetWidth || 1;
       const h = fit.offsetHeight || 1;
-      const m = prefs.margin;
+      const m = clampMargin(prefs.margin);
       const inner = (o: "portrait" | "landscape") => {
         const s = pageSize(prefs, o);
         return { ...s, iw: (s.w - 2 * m) * MM, ih: (s.h - 2 * m - 0.8) * MM };

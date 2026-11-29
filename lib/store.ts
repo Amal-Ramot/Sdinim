@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Doc, Prefs } from "./model";
-import { DEFAULT_PREFS } from "./model";
+import { DEFAULT_PREFS, clampMargin } from "./model";
 
 const LIMIT = 150;
 
@@ -66,6 +66,7 @@ export function usePrefs() {
       if (raw) {
         const saved = { ...DEFAULT_PREFS, ...JSON.parse(raw) };
         if (saved.paper !== "A4" && saved.paper !== "A3") saved.paper = "A4";
+        saved.margin = clampMargin(saved.margin);
         setPrefs(saved);
       }
     } catch {}

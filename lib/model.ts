@@ -100,6 +100,14 @@ export function pctKind(name: string): PctKind | undefined {
   return undefined;
 }
 
+/**
+ * Page margin limits in mm. Most printers cannot print the outer ~4–5 mm of
+ * the sheet, so anything below MARGIN_MIN gets cut off on paper.
+ */
+export const MARGIN_MIN = 5;
+export const MARGIN_MAX = 15;
+export const clampMargin = (m: number) => Math.min(MARGIN_MAX, Math.max(MARGIN_MIN, Number.isFinite(m) ? m : MARGIN_MIN));
+
 export const DEFAULT_PREFS: Prefs = {
   rules: withIds(RULE_PRESETS.three.rules),
   colorMode: "bg",
@@ -109,7 +117,7 @@ export const DEFAULT_PREFS: Prefs = {
   zebra: true,
   paper: "A4",
   orient: "auto",
-  margin: 8,
+  margin: MARGIN_MIN,
   fill: true,
   showTitle: true,
   showLegend: true,

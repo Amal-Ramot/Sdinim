@@ -14,7 +14,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { Col, Doc, Prefs, Rule } from "@/lib/model";
-import { RULE_PRESETS, headerLabel, ruleCounts, uid, withIds } from "@/lib/model";
+import { MARGIN_MAX, MARGIN_MIN, RULE_PRESETS, clampMargin, headerLabel, ruleCounts, uid, withIds } from "@/lib/model";
 import { Segmented, Switch } from "./ui";
 import type { Layout } from "./PrintPage";
 
@@ -275,9 +275,9 @@ export function PrintPanel({
         ]}
       />
       <label className="lbl">
-        שוליים <span className="val">{prefs.margin} מ״מ</span>
+        שוליים <span className="val">{clampMargin(prefs.margin)} מ״מ</span>
       </label>
-      <input type="range" min={0} max={25} value={prefs.margin} onChange={(e) => update({ margin: Number(e.target.value) })} />
+      <input type="range" min={MARGIN_MIN} max={MARGIN_MAX} step={1} value={clampMargin(prefs.margin)} onChange={(e) => update({ margin: clampMargin(Number(e.target.value)) })} />
 
       <label className="lbl">צפיפות</label>
       <Segmented
@@ -315,7 +315,7 @@ export function PrintPanel({
       <button className="btn wide big" onClick={onPdf} disabled={pdfBusy || !layout}>
         <FileDown size={18} /> {pdfBusy ? "יוצר PDF…" : "שמירה כ-PDF"}
       </button>
-      <button className="link center" onClick={() => update({ margin: 8, fill: true, orient: "auto", density: "normal" })}>
+      <button className="link center" onClick={() => update({ margin: MARGIN_MIN, fill: true, orient: "auto", density: "normal" })}>
         <RotateCcw size={13} /> איפוס הגדרות הדפסה
       </button>
     </div>
